@@ -1,17 +1,20 @@
-import java.util.ArrayList;
+import java.util.Map;
+import java.util.HashMap;
+
 
 public class Cart {
 
-    public ArrayList<Product> Items;
+    public HashMap<Product, Integer> Items;
 
     public Cart(){
-        this.Items = new ArrayList<>();
+        this.Items = new HashMap<>();
     }
 
 public void addProduct (Product product, int quantity){
 
         if (quantity < product.stock) {
-            this.Items.add(product);
+            int qttInCart = this.Items.getOrDefault (product, 0);
+            this.Items.put(product, qttInCart + quantity);
             product.stock -= quantity;
 
             System.out.println("\n-----CURRENT METHOD OF STOCK-----");
@@ -19,7 +22,9 @@ public void addProduct (Product product, int quantity){
             System.out.println("Current stock: " + product.stock);
 
         }else if (quantity == product.stock){
-            this.Items.add(product);
+            int qttInCart = this.Items.getOrDefault (product, 0);
+            this.Items.put(product, qttInCart + quantity);
+            
             product.stock -= quantity;
 
             System.out.println("\nCurrent stock: 0 quantities of " +product.name);

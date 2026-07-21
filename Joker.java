@@ -57,19 +57,25 @@ public ArrayList<Product> productFilter (ArrayList<Product> list){
 
     public void calculateCartTotal (Cart cart, String coupon){
             double total = 0;
-        for(int i = 0; i < cart.Items.size(); i++){
-        total += cart.Items.get(i).price;
+        for(Product product : cart.Items.keySet()){
+
+            int quantity = cart.Items.get(product);
+
+            total += product.price * quantity;
+
         }
+
+        System.out.println("The price without applying coupon is: " +total);
 
         if (coupon.equals ("WANT10")){
             total *= 0.90;
-            System.out.println("Successfully! The coupon WANT10 has applied! You has 10% OFF");
+            System.out.println("\nThe coupon WANT10 was applied! You have 10% OFF");
 
         }else if (!coupon.equals("")){
-            System.out.println("WARNING! Invalid coupon!");
+            System.out.println("\nWARNING! Invalid coupon!");
             }
 
-        System.out.println("The cart price is: " +total);
+        System.out.println("\nThe cart price is: " +total);
 
         }
     }

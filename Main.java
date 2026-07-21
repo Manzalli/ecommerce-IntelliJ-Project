@@ -42,15 +42,12 @@ public class Main{
 
        Cart myCart = new Cart();
 
-       myCart.addProduct(out.get(0), 25);
-       myCart.addProduct(out.get(1), 27);
-       myCart.addProduct(out.get(2), 29);
+       myCart.addProduct(out.get(0), 1);
+       myCart.addProduct(out.get(1), 4);
+       myCart.addProduct(out.get(2), 3);
 
        System.out.println("\nCOUPON WANT10");
        services.calculateCartTotal(myCart, "WANT10");
-       System.out.println("\nCOUPON INVALID");
-       services.calculateCartTotal(myCart, "UnknownCoupon");
-       System.out.println("\nEMPTY PLACE");
-       services.calculateCartTotal(myCart, "");
+
     }
 }
