@@ -49,5 +49,20 @@ public class Main{
        System.out.println("\nCOUPON WANT10");
        services.calculateCartTotal(myCart, "WANT10");
 
+
+       Product iphone = new Product ("Smart phone (Iphone 18 pro max) 1TB", "Electronics", 1800, 30);
+       Product tvLG = new Product ("Smart TV LG OLED evo AI G6 65", "Electronics", 2299, 27);
+
+       myCart = new Cart();
+
+       myCart.addProduct(iphone, 2);
+       myCart.addProduct(tvLG, 3);
+
+       myCart.removeProduct(tvLG, 3);
+
+       Joker.calculateCartTotal (myCart,"WANT10");
+
+       Joker.checkout(myCart, "WANT10");
+       Joker.checkout(myCart, "WANT10");
     }
 }

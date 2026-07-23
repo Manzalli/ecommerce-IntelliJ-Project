@@ -34,4 +34,28 @@ public void addProduct (Product product, int quantity){
             System.out.println("Please enter a valid quantity");
         }
     }
+
+    public void removeProduct (Product product, int quantityToRemove){
+        if(!this.Items.containsKey(product)){
+            System.out.println("\nERROR! The " +product.name+ " is not in the cart!");
+            return;
+        }
+
+        int currentQuantityInCart = this.Items.get(product);
+
+        if (quantityToRemove < currentQuantityInCart){
+            this.Items.put(product, currentQuantityInCart - quantityToRemove);
+            product.stock += quantityToRemove;
+
+            System.out.println("\nSUCCESS! Removed " + quantityToRemove + "x " + product.name + " from cart.");
+            System.out.println("Current stock of " + product.name + ": " + product.stock);
+        }else{
+            this.Items.remove(product);
+            product.stock += currentQuantityInCart;
+
+            System.out.println("\nSUCCESS! Completely removed " + product.name + " from cart.");
+            System.out.println("Current stock of " + product.name + ": " + product.stock);
+        }
+
+    }
 }
